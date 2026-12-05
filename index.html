@@ -1,0 +1,1679 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIKI ULTIMATE | Learning Platform</title>
+<style>
+:root{
+ --bg:#07110e;--panel:#0d1b16;--card:#12251d;--card2:#172e24;
+ --text:#eafff2;--muted:#91aa9c;--primary:#21d39a;
+ --primary2:#0e9c70;--border:#254737;--danger:#ff646e;
+ --warning:#ffca68;--shadow:0 12px 35px #0005;
+ --radius:18px;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Tahoma,Arial,sans-serif;transition:.25s;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+input,textarea,select{
+ background:var(--bg);color:var(--text);border:1px solid var(--border);
+ border-radius:12px;padding:12px;width:100%;outline:none;margin:6px 0;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--primary)}
+button.primary{
+ background:var(--primary);color:#05251a;font-weight:bold;
+ border-radius:11px;padding:11px 16px;
+}
+button.secondary{
+ background:var(--card2);color:var(--text);
+ border:1px solid var(--border);border-radius:11px;padding:10px 14px;
+}
+button.danger{background:var(--danger);color:white;border-radius:10px;padding:10px 14px}
+button.warning{background:var(--warning);color:#302000;border-radius:10px;padding:10px 14px}
+button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+a{color:var(--primary)}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.center{text-align:center}
+.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:var(--radius);padding:19px;box-shadow:var(--shadow);
+ min-width:0;
+}
+.card h3{margin:0 0 12px}
+.page-title{font-size:27px;margin:0 0 7px}
+.page-desc{color:var(--muted);margin:0 0 23px;line-height:1.9}
+.section{margin-top:22px}
+.stat{font-size:30px;font-weight:900;color:var(--primary);margin:9px 0}
+.progress{height:9px;background:var(--bg);border-radius:30px;overflow:hidden;margin:12px 0}
+.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--primary2),var(--primary));border-radius:30px}
+.tag{display:inline-block;background:var(--card2);color:var(--primary);padding:5px 10px;border-radius:30px;font-size:11px}
+.divider{height:1px;background:var(--border);margin:15px 0}
+.auth{
+ min-height:100vh;display:grid;place-items:center;padding:20px;
+ background:radial-gradient(circle at 80% 10%,#14614355,transparent 35%),var(--bg);
+}
+.auth-box{
+ width:min(440px,100%);background:var(--panel);
+ border:1px solid var(--border);padding:30px;border-radius:25px;box-shadow:var(--shadow);
+}
+.brand{font-size:43px;font-weight:1000;letter-spacing:4px;color:var(--primary);text-align:center}
+.brand-sub{text-align:center;color:var(--muted);margin:5px 0 25px}
+.auth-box button{width:100%;margin-top:12px}
+.app{min-height:100vh}
+.sidebar{
+ position:fixed;right:0;top:0;bottom:0;width:255px;z-index:10;
+ background:var(--panel);border-left:1px solid var(--border);
+ padding:17px 13px;overflow:auto;
+}
+.side-brand{font-size:29px;font-weight:1000;color:var(--primary);padding:12px 15px 23px;letter-spacing:3px}
+.side-label{font-size:10px;color:var(--muted);padding:13px 13px 5px}
+.nav-btn{
+ width:100%;text-align:right;background:transparent;color:var(--muted);
+ padding:12px;border-radius:12px;margin:2px 0;display:flex;align-items:center;gap:12px;
+}
+.nav-btn:hover,.nav-btn.active{background:var(--card2);color:var(--primary)}
+.nav-icon{font-size:18px;width:23px;text-align:center}
+.main{margin-right:255px;padding:25px;max-width:1700px}
+.topbar{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;margin-bottom:25px;
+}
+.top-user{display:flex;align-items:center;gap:10px}
+.avatar{
+ width:40px;height:40px;border-radius:13px;background:var(--card2);
+ display:grid;place-items:center;color:var(--primary);font-weight:bold;
+}
+.mobile-menu{display:none}
+.hero{
+ background:linear-gradient(120deg,#0d563c,#112c21 60%,#0b1712);
+ border:1px solid #23694b;border-radius:22px;padding:25px;
+ margin-bottom:18px;position:relative;overflow:hidden;
+}
+.hero:after{
+ content:"N";position:absolute;left:25px;top:-35px;
+ font-size:180px;font-weight:1000;color:#ffffff0b;
+}
+.hero h1{font-size:27px;margin:0 0 10px}
+.hero p{color:#c3e6d3;line-height:1.9;max-width:650px}
+.hero button{position:relative;z-index:1}
+.stat-card{position:relative;overflow:hidden}
+.stat-icon{font-size:25px}
+.stat-card .stat{font-size:32px}
+.subject-card{cursor:pointer;transition:.2s}
+.subject-card:hover{transform:translateY(-4px);border-color:var(--primary)}
+.subject-icon{font-size:31px;margin-bottom:13px}
+.row-item{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;padding:13px 0;border-bottom:1px solid var(--border);
+}
+.row-item:last-child{border-bottom:0}
+.task-done{text-decoration:line-through;opacity:.5}
+.chat{
+ height:420px;overflow:auto;background:var(--bg);
+ border:1px solid var(--border);border-radius:15px;
+ padding:15px;display:flex;flex-direction:column;gap:12px;
+}
+.msg{max-width:88%;padding:12px 15px;border-radius:15px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.user{align-self:flex-start;background:#15583f}
+.msg.bot{align-self:flex-end;background:var(--card2);border:1px solid var(--border)}
+.chat-input{display:flex;gap:8px;margin-top:12px}
+.chat-input input{flex:1;margin:0}
+.chat-input button{white-space:nowrap}
+.timer{font-size:65px;color:var(--primary);font-weight:1000;text-align:center;margin:20px}
+.choice{
+ display:block;width:100%;text-align:right;margin:9px 0;
+ background:var(--card2);color:var(--text);padding:14px;border:1px solid var(--border);border-radius:12px;
+}
+.choice.correct{border-color:var(--primary);background:#125a3e}
+.choice.wrong{border-color:var(--danger);background:#5b2028}
+.badge-card{text-align:center}
+.badge-icon{font-size:38px;margin-bottom:10px}
+.empty{text-align:center;padding:25px;color:var(--muted)}
+.toast{
+ position:fixed;bottom:20px;left:20px;z-index:99;
+ background:var(--card2);border:1px solid var(--primary);
+ color:var(--text);padding:13px 18px;border-radius:12px;
+ box-shadow:var(--shadow);animation:appear .2s ease;
+}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:30px 0}
+@media(max-width:850px){
+ .sidebar{width:70px;padding:10px 6px}
+ .side-brand{font-size:18px;text-align:center;padding:12px 0}
+ .side-label{display:none}
+ .nav-btn{justify-content:center;padding:13px 4px;font-size:0}
+ .nav-icon{font-size:19px}
+ .main{margin-right:70px;padding:14px}
+ .mobile-menu{display:none}
+}
+@media(max-width:520px){
+ .grid{grid-template-columns:1fr}
+ .hero h1{font-size:21px}
+ .chat-input{flex-wrap:wrap}
+ .chat-input input{flex-basis:100%}
+ .timer{font-size:48px}
+}
+body.theme-blue{
+ --bg:#101426;--panel:#1a2240;--card:#202b4d;--card2:#2b385d;
+ --text:#f4f4ff;--muted:#adb7d3;--primary:#ff78b8;
+ --primary2:#a35bc0;--border:#3b4a70;
+}
+body.theme-light{
+ --bg:#f1f5f2;--panel:#fff;--card:#f7faf8;--card2:#e8f0eb;
+ --text:#17251e;--muted:#6d7c73;--primary:#087f5b;
+ --primary2:#20a77a;--border:#d5e1d9;--shadow:0 8px 25px #0001;
+}
+body.theme-purple{
+ --bg:#100b1b;--panel:#1d1530;--card:#281c40;--card2:#35264e;
+ --text:#f8edff;--muted:#bcaacb;--primary:#c18aff;
+ --primary2:#8a52c9;--border:#493263;
+}
+</style>
+</head>
+<body>
+
+<!-- AUTH -->
+<div class="auth" id="authScreen">
+ <div class="auth-box">
+  <div class="brand">NIKI</div>
+  <div class="brand-sub">ULTIMATE LEARNING PLATFORM</div>
+  <h3 id="authHeading">ورود به حساب</h3>
+  <div id="registerArea" class="hidden">
+   <input id="regName" placeholder="نام و نام خانوادگی">
+   <input id="regAge" type="number" placeholder="سن">
+   <select id="regGrade">
+    <option value="">پایه تحصیلی</option>
+    <option value="1">اول</option><option value="2">دوم</option>
+    <option value="3">سوم</option><option value="4">چهارم</option>
+    <option value="5">پنجم</option><option value="6">ششم</option>
+    <option value="7">هفتم</option><option value="8">هشتم</option>
+    <option value="9">نهم</option><option value="10">دهم</option>
+    <option value="11">یازدهم</option><option value="12">دوازدهم</option>
+   </select>
+  </div>
+  <input id="authUser" placeholder="نام کاربری">
+  <input id="authPass" type="password" placeholder="رمز عبور">
+  <button class="primary" id="authAction" onclick="authSubmit()">ورود</button>
+  <p class="center muted small"><span id="switchText">حساب نداری؟</span>
+   <a href="#" id="switchLink" onclick="toggleRegister();return false">ثبت‌نام</a>
+  </p>
+  <div class="divider"></div>
+  <p class="muted small center">نسخه‌ی نمایشی Niki · اطلاعات در همین مرورگر ذخیره می‌شود.</p>
+ </div>
+</div>
+
+<!-- APPLICATION -->
+<div class="app hidden" id="app">
+ <aside class="sidebar">
+  <div class="side-brand">NIKI</div>
+  <div class="side-label">MAIN MENU</div>
+  <button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span>داشبورد</button>
+  <button class="nav-btn" data-page="subjects"><span class="nav-icon">▤</span>کتابخانه درس‌ها</button>
+  <button class="nav-btn" data-page="quiz"><span class="nav-icon">✎</span>آزمون‌ها</button>
+  <button class="nav-btn" data-page="planner"><span class="nav-icon">▦</span>برنامه‌ریزی</button>
+  <button class="nav-btn" data-page="missions"><span class="nav-icon">⚑</span>مأموریت‌ها</button>
+  <button class="nav-btn" data-page="competition"><span class="nav-icon">♛</span>رقابت و رکورد</button>
+  <div class="side-label">PERSONAL SPACE</div>
+  <button class="nav-btn" data-page="notes"><span class="nav-icon">▧</span>یادداشت‌ها</button>
+  <button class="nav-btn" data-page="focus"><span class="nav-icon">◷</span>اتاق تمرکز</button>
+  <button class="nav-btn" data-page="assistant"><span class="nav-icon">✧</span>دستیار هوشمند</button>
+  <button class="nav-btn" data-page="badges"><span class="nav-icon">✪</span>دستاوردها</button>
+  <button class="nav-btn" data-page="shop"><span class="nav-icon">◇</span>فروشگاه</button>
+  <div class="side-label">ACCOUNT</div>
+  <button class="nav-btn" data-page="profile"><span class="nav-icon">♙</span>پروفایل</button>
+  <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span>تنظیمات</button>
+  <button class="nav-btn" id="logoutBtn"><span class="nav-icon">↪</span>خروج</button>
+ </aside>
+
+ <main class="main">
+  <header class="topbar">
+   <div><h2 id="heading">داشبورد</h2><div class="muted small">فضای یادگیری هوشمند تو</div></div>
+   <div class="top-user"><div class="center"><b id="topName">دانش‌آموز</b><div class="small muted" id="topLevel">Level 1</div></div><div class="avatar" id="avatar">N</div></div>
+  </header>
+  <div id="view"></div>
+  <footer>NIKI ULTIMATE · LEARN SMARTER · LEVEL UP</footer>
+ </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+"use strict";
+
+/* ---------- DATABASE ---------- */
+const DB="niki_ultimate_db";
+let database=readDB();
+let currentUser=null;
+let registerMode=false;
+let currentPage="home";
+let activeQuiz=null;
+let timerHandle=null;
+let timerSeconds=25*60;
+let timerMode="focus";
+let toastHandle=null;
+
+function readDB(){
+ try{return JSON.parse(localStorage.getItem(DB)||"{}")}catch{return {}}
+}
+function saveDB(){localStorage.setItem(DB,JSON.stringify(database))}
+function me(){return database[currentUser]}
+function esc(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function notify(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;el.classList.remove("hidden");
+ clearTimeout(toastHandle);
+ toastHandle=setTimeout(()=>el.classList.add("hidden"),2600);
+}
+function defaultAccount(name,username,password,age,grade){
+ return {
+  name,username,password,age,grade,theme:"green",
+  xp:0,coins:100,level:1,studyMinutes:0,
+  totalQuiz:0,totalCorrect:0,streak:0,
+  tasks:[],notes:[],chat:[],badges:[],
+  completed:[],purchases:[],history:[],
+  dailyDate:"",dailyCount:0
+ };
+}
+
+/* ---------- AUTH ---------- */
+function toggleRegister(){
+ registerMode=!registerMode;
+ document.getElementById("registerArea").classList.toggle("hidden",!registerMode);
+ document.getElementById("authHeading").textContent=registerMode?"ساخت حساب جدید":"ورود به حساب";
+ document.getElementById("authAction").textContent=registerMode?"ساخت حساب":"ورود";
+ document.getElementById("switchText").textContent=registerMode?"حساب داری؟":"حساب نداری؟";
+ document.getElementById("switchLink").textContent=registerMode?"ورود":"ثبت‌نام";
+}
+function authSubmit(){
+ const username=document.getElementById("authUser").value.trim().toLowerCase();
+ const password=document.getElementById("authPass").value;
+ if(!username||!password){notify("نام کاربری و رمز عبور را وارد کن.");return}
+ if(registerMode){
+  const name=document.getElementById("regName").value.trim();
+  const grade=document.getElementById("regGrade").value;
+  if(!name||!grade){notify("نام و پایه را کامل کن.");return}
+  if(database[username]){notify("این نام کاربری قبلاً استفاده شده.");return}
+  database[username]=defaultAccount(name,username,password,document.getElementById("regAge").value,grade);
+  saveDB();currentUser=username;launch();
+ }else{
+  if(!database[username]||database[username].password!==password){
+   notify("اطلاعات ورود صحیح نیست.");return
+  }
+  currentUser=username;launch();
+ }
+}
+function launch(){
+ document.getElementById("authScreen").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ applyTheme();updateHeader();navigate("home");
+}
+function logout(){
+ stopTimer();currentUser=null;
+ document.getElementById("app").classList.add("hidden");
+ document.getElementById("authScreen").classList.remove("hidden");
+}
+document.getElementById("logoutBtn").onclick=logout;
+
+/* ---------- NAVIGATION ---------- */
+const pageTitles={
+ home:"داشبورد",subjects:"کتابخانه درس‌ها",quiz:"آزمون‌ها",
+ planner:"برنامه‌ریزی",missions:"مأموریت‌ها",
+ competition:"رقابت و رکورد",notes:"یادداشت‌ها",
+ focus:"اتاق تمرکز",assistant:"دستیار هوشمند",
+ badges:"دستاوردها",shop:"فروشگاه",
+ profile:"پروفایل",settings:"تنظیمات"
+};
+document.querySelectorAll(".nav-btn[data-page]").forEach(button=>{
+ button.addEventListener("click",()=>navigate(button.dataset.page));
+});
+function navigate(page){
+ currentPage=page;
+ document.querySelectorAll(".nav-btn[data-page]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===page);
+ });
+ document.getElementById("heading").textContent=pageTitles[page];
+ renderPage();
+}
+function updateHeader(){
+ document.getElementById("topName").textContent=me().name;
+ document.getElementById("topLevel").textContent="LEVEL "+me().level;
+ document.getElementById("avatar").textContent=me().name.slice(0,1);
+}
+
+/* ---------- LEVELS AND REWARDS ---------- */
+function addXP(amount){
+ const u=me();u.xp+=amount;
+ while(u.xp>=u.level*100){
+  u.xp-=u.level*100;u.level++;u.coins+=25;
+  notify("🎉 سطح جدید! جایزه‌ی ۲۵ سکه دریافت کردی.");
+ }
+ saveDB();updateHeader();
+}
+function addCoins(amount){me().coins+=amount;saveDB()}
+function claimOnce(key,xp=10,coins=5){
+ const u=me();
+ if(u.completed.includes(key))return false;
+ u.completed.push(key);addXP(xp);addCoins(coins);saveDB();return true;
+}
+function todayKey(){return new Date().toISOString().slice(0,10)}
+function updateDaily(){
+ const u=me(),today=todayKey();
+ if(u.dailyDate!==today){u.dailyDate=today;u.dailyCount=0;saveDB()}
+}
+
+/* ---------- SHARED UI ---------- */
+function pageHeader(title,desc){
+ return `<h1 class="page-title">${title}</h1><p class="page-desc">${desc}</p>`;
+}
+function cardStat(icon,label,value,sub){
+ return `<div class="card stat-card"><div class="between"><span>${icon}</span><span class="tag">${label}</span></div><div class="stat">${value}</div><div class="muted small">${sub}</div></div>`;
+}
+function renderPage(){
+ updateDaily();
+ const pages={
+ home:homePage,subjects:subjectsPage,quiz:quizPage,
+ planner:plannerPage,missions:missionsPage,
+ competition:competitionPage,notes:notesPage,
+ focus:focusPage,assistant:assistantPage,
+ badges:badgesPage,shop:shopPage,
+ profile:profilePage,settings:settingsPage
+ };
+ document.getElementById("view").innerHTML=pages[currentPage]();
+ if(currentPage==="assistant")renderChat();
+}
+
+/* ---------- DASHBOARD ---------- */
+function homePage(){
+ const u=me(),percent=Math.min(100,u.xp/(u.level*100)*100);
+ const pending=u.tasks.filter(t=>!t.done).length;
+ return `
+ <section class="hero">
+  <span class="tag">YOUR LEARNING JOURNEY</span>
+  <h1>سلام ${esc(u.name)}! 👋</h1>
+  <p>به فضای یادگیری خودت خوش اومدی. هر روز یک قدم جلوتر برو، مهارت‌های جدید یاد بگیر و سطح بعدی رو باز کن.</p>
+  <button class="primary" onclick="navigate('assistant')">✧ صحبت با دستیار Niki</button>
+ </section>
+ <div class="grid">
+  ${cardStat("⭐","XP",u.xp,"امتیاز تا این لحظه")}
+  ${cardStat("🪙","COINS",u.coins,"موجودی کیف پول")}
+  ${cardStat("🏆","LEVEL",u.level,"سطح فعلی")}
+  ${cardStat("⏱️","STUDY",u.studyMinutes+"m","مجموع زمان مطالعه")}
+ </div>
+ <div class="grid section">
+  <div class="card">
+   <div class="between"><h3>🚀 پیشرفت سطح</h3><span class="tag">LEVEL ${u.level}</span></div>
+   <div class="stat">${u.xp} / ${u.level*100} XP</div>
+   <div class="progress"><span style="width:${percent}%"></span></div>
+   <p class="muted small">با انجام تمرین‌ها و مأموریت‌ها XP بگیر.</p>
+  </div>
+  <div class="card">
+   <div class="between"><h3>📋 کارهای باقی‌مانده</h3><span class="tag">${pending} کار</span></div>
+   <div class="stat">${pending}</div>
+   <button class="secondary" onclick="navigate('planner')">مشاهده برنامه</button>
+  </div>
+ </div>
+ <div class="grid section">
+  <div class="card">
+   <h3>⚡ دسترسی سریع</h3>
+   <div class="actions">
+    <button onclick="navigate('subjects')">📚 درس‌ها</button>
+    <button class="secondary" onclick="navigate('quiz')">🧠 آزمون</button>
+    <button class="secondary" onclick="navigate('focus')">⏱️ تمرکز</button>
+    <button class="secondary" onclick="navigate('notes')">📝 یادداشت</button>
+   </div>
+  </div>
+  <div class="card">
+   <h3>📈 آمار یادگیری</h3>
+   <div class="row-item"><span>آزمون‌های انجام‌شده</span><b>${u.totalQuiz}</b></div>
+   <div class="row-item"><span>پاسخ‌های درست</span><b>${u.totalCorrect}</b></div>
+   <div class="row-item"><span>مأموریت‌های انجام‌شده</span><b>${u.completed.filter(x=>x.startsWith("mission")).length}</b></div>
+  </div>
+ </div>`;
+}
+
+/* ---------- SUBJECT LIBRARY ---------- */
+const subjects=[
+ ["📐","ریاضی","اعداد، جبر، هندسه و حل مسئله","math"],
+ ["🔬","علوم","اندازه‌گیری، انرژی، ماده و طبیعت","science"],
+ ["⚡","فیزیک","حرکت، نیرو، انرژی و الکتریسیته","physics"],
+ ["🧪","شیمی","اتم‌ها، مواد و واکنش‌ها","chemistry"],
+ ["📖","فارسی","ادبیات، دستور زبان و نگارش","persian"],
+ ["🌍","زبان انگلیسی","واژگان، گرامر و مکالمه","english"],
+ ["🕌","عربی","واژگان و قواعد زبان عربی","arabic"],
+ ["🧬","زیست‌شناسی","سلول، بدن و موجودات زنده","biology"],
+ ["🌎","مطالعات اجتماعی","تاریخ، جغرافیا و جامعه","social"],
+ ["📜","قرآن","مفاهیم و روخوانی","quran"],
+ ["🎨","هنر","خلاقیت و شناخت هنر","art"]
+];
+function subjectsPage(){
+ return `${pageHeader("کتابخانه درس‌ها 📚","درس موردنظرت را انتخاب کن و وارد فضای آموزشی شو.")}
+ <input id="subjectSearch" placeholder="🔎 جست‌وجوی نام درس..." oninput="filterSubjects()">
+ <div class="grid section" id="subjectGrid">${subjectCards(subjects)}</div>`;
+}
+function subjectCards(list){
+ return list.map(s=>`<div class="card subject-card" onclick="openSubject('${s[3]}')">
+ <div class="subject-icon">${s[0]}</div><h3>${s[1]}</h3>
+ <p class="muted small">${s[2]}</p><span class="tag">مشاهده درس ←</span></div>`).join("");
+}
+function filterSubjects(){
+ const value=document.getElementById("subjectSearch").value.trim();
+ const filtered=subjects.filter(s=>s[1].includes(value));
+ document.getElementById("subjectGrid").innerHTML=filtered.length?subjectCards(filtered):"<div class='empty'>درسی پیدا نشد.</div>";
+}
+function openSubject(id){
+ const s=subjects.find(x=>x[3]===id);if(!s)return;
+ document.getElementById("view").innerHTML=`
+ ${pageHeader(s[0]+" "+s[1],"فضای اختصاصی این درس")}
+ <div class="grid">
+  <div class="card"><h3>📚 معرفی درس</h3><p class="muted">${s[2]}</p></div>
+  <div class="card"><h3>🤖 راهنمای آموزشی</h3><p class="muted">از دستیار Niki درباره‌ی این درس سؤال بپرس.</p><button onclick="askSubject('${s[1]}')">شروع گفتگو</button></div>
+  <div class="card"><h3>🧠 تمرین</h3><p class="muted">دانسته‌هایت را محک بزن.</p><button onclick="startQuiz('${s[1]}')">شروع آزمون</button></div>
+ </div>
+ <div class="card section"><h3>💡 پیشنهاد مطالعه</h3><p class="muted">ابتدا متن درس را بخوان، سپس نکته‌های اصلی را یادداشت کن و در پایان چند تمرین حل کن.</p><button class="secondary" onclick="navigate('subjects')">بازگشت به کتابخانه</button></div>`;
+}
+function askSubject(name){
+ me().chat.push({role:"user",text:`می‌خواهم درس ${name} را مطالعه کنم. کمکم کن.`});
+ me().chat.push({role:"bot",text:`عالیه! برای شروع، موضوع یا سؤال مشخصی از درس ${name} داری؟ بنویس تا راهنمایی‌ات کنم.`});
+ saveDB();navigate("assistant");
+}
+
+/* ---------- QUIZ ENGINE ---------- */
+const questionBank={
+ "ریاضی":[
+  {q:"حاصل ۳ + ۵ × ۲ چیست؟",a:["۱۶","۱۳","۱۰","۸"],c:1,e:"ابتدا ضرب را انجام می‌دهیم: ۵×۲=۱۰، سپس ۳ را اضافه می‌کنیم."},
+  {q:"اگر x + 4 = 10 باشد، x چند است؟",a:["۴","۵","۶","۷"],c:2,e:"از دو طرف ۴ کم می‌کنیم؛ x=۶."},
+  {q:"محیط مربع با ضلع ۵ چقدر است؟",a:["۱۰","۱۵","۲۰","۲۵"],c:2,e:"محیط مربع برابر ۴ برابر ضلع است."},
+  {q:"حاصل ۱۲ ÷ ۳ + ۲ چیست؟",a:["۲","۶","۱۰","۸"],c:1,e:"ابتدا تقسیم: ۱۲÷۳=۴، سپس ۲ را اضافه می‌کنیم."},
+  {q:"کدام عدد اول است؟",a:["۹","۱۵","۱۷","۲۱"],c:2,e:"عدد ۱۷ فقط بر ۱ و خودش بخش‌پذیر است."}
+ ],
+ "علوم":[
+  {q:"واحد اصلی جرم چیست؟",a:["متر","کیلوگرم","ثانیه","لیتر"],c:1,e:"واحد جرم در دستگاه SI کیلوگرم است."},
+  {q:"کدام منبع انرژی تجدیدپذیر است؟",a:["نفت","زغال‌سنگ","خورشید","گاز طبیعی"],c:2,e:"انرژی خورشیدی تجدیدپذیر است."},
+  {q:"چگالی از تقسیم چه چیزی بر حجم به دست می‌آید؟",a:["جرم","زمان","دما","طول"],c:0,e:"چگالی = جرم ÷ حجم."}
+ ],
+ "فارسی":[
+  {q:"کدام گزینه فعل است؟",a:["کتاب","زیبا","می‌نویسد","دانش‌آموز"],c:2,e:"می‌نویسد یک فعل است."},
+  {q:"کدام گزینه صفت است؟",a:["خانه","زیبا","رفت","مدرسه"],c:1,e:"زیبا ویژگی یک اسم را بیان می‌کند."}
+ ],
+ "زبان انگلیسی":[
+  {q:"معنی Book چیست؟",a:["مداد","کتاب","در","صندلی"],c:1,e:"Book یعنی کتاب."},
+  {q:"معنی Beautiful چیست؟",a:["زیبا","بزرگ","سریع","کوچک"],c:0,e:"Beautiful یعنی زیبا."}
+ ],
+ "فیزیک":[
+  {q:"واحد نیرو چیست؟",a:["ژول","نیوتون","وات","متر"],c:1,e:"واحد نیرو نیوتون است."}
+ ],
+ "شیمی":[
+  {q:"نماد شیمیایی اکسیژن چیست؟",a:["O","H","C","N"],c:0,e:"نماد اکسیژن O است."}
+ ],
+ "زیست‌شناسی":[
+  {q:"واحد بنیادی ساختار جانداران چیست؟",a:["بافت","اندام","سلول","دستگاه"],c:2,e:"سلول واحد بنیادی ساختار و عملکرد جانداران است."}
+ ]
+};
+let quizTimer=null;
+function quizPage(){
+ return `${pageHeader("مرکز آزمون 🧠","یک آزمون انتخاب کن یا آزمون تصادفی انجام بده.")}
+ <div class="grid">
+ ${Object.keys(questionBank).map(name=>`<div class="card"><span class="tag">تمرین</span><h3>${name}</h3><p class="muted small">${questionBank[name].length} سؤال نمونه</p><button onclick="startQuiz('${name}')">شروع آزمون</button></div>`).join("")}
+ </div>
+ <div class="card section"><h3>🎲 آزمون تصادفی</h3><p class="muted">از سؤال‌های درس‌های موجود به‌صورت ترکیبی تمرین کن.</p><button onclick="startQuiz('تصادفی')">ساخت آزمون تصادفی</button></div>`;
+}
+function startQuiz(subject){
+ let list;
+ if(subject==="تصادفی")list=Object.values(questionBank).flat();
+ else list=questionBank[subject]||questionBank["ریاضی"];
+ list=[...list].sort(()=>Math.random()-.5).slice(0,Math.min(5,list.length));
+ activeQuiz={subject,questions:list,index:0,score:0,answered:false,seconds:0};
+ showQuizQuestion();
+}
+function showQuizQuestion(){
+ clearInterval(quizTimer);
+ const q=activeQuiz.questions[activeQuiz.index];
+ document.getElementById("view").innerHTML=`
+ ${pageHeader("آزمون "+activeQuiz.subject,`سؤال ${activeQuiz.index+1} از ${activeQuiz.questions.length}`)}
+ <div class="card">
+ <div class="between"><span class="tag">QUESTION ${activeQuiz.index+1}</span><span class="muted small" id="quizClock">⏱ 00:00</span></div>
+ <div class="progress"><span style="width:${activeQuiz.index/activeQuiz.questions.length*100}%"></span></div>
+ <h3 style="line-height:2">${q.q}</h3>
+ <div>${q.a.map((a,i)=>`<button class="choice" onclick="chooseAnswer(${i})">${["الف","ب","ج","د"][i]}) ${a}</button>`).join("")}</div>
+ <div id="quizExplain" class="section"></div>
+ <button class="secondary" onclick="stopQuiz()">خروج از آزمون</button>
+ </div>`;
+ quizTimer=setInterval(()=>{
+  if(!activeQuiz)return;
+  activeQuiz.seconds++;
+  const el=document.getElementById("quizClock");
+  if(el)el.textContent="⏱ "+formatTime(activeQuiz.seconds);
+ },1000);
+}
+function chooseAnswer(index){
+ if(!activeQuiz||activeQuiz.answered)return;
+ activeQuiz.answered=true;
+ const q=activeQuiz.questions[activeQuiz.index];
+ const correct=index===q.c;
+ if(correct)activeQuiz.score++;
+ document.querySelectorAll(".choice").forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.c)b.classList.add("correct");
+  else if(i===index)b.classList.add("wrong");
+ });
+ document.getElementById("quizExplain").innerHTML=`
+ <div class="card"><h3>${correct?"درست گفتی! 🎉":"پاسخ درست را بررسی کن"}</h3>
+ <p class="muted">${q.e}</p><button onclick="nextQuizQuestion()">سؤال بعدی ←</button></div>`;
+}
+function nextQuizQuestion(){
+ activeQuiz.index++;
+ if(activeQuiz.index>=activeQuiz.questions.length){finishQuiz();return}
+ activeQuiz.answered=false;showQuizQuestion();
+}
+function finishQuiz(){
+ clearInterval(quizTimer);
+ const q=activeQuiz;
+ const total=q.questions.length;
+ const xp=q.score*15;
+ me().totalQuiz++;
+ me().totalCorrect+=q.score;
+ me().history.unshift({date:todayKey(),subject:q.subject,score:q.score,total});
+ addXP(xp);addCoins(q.score*5);saveDB();
+ document.getElementById("view").innerHTML=`
+ <div class="card center">
+ <div style="font-size:65px">🏆</div><h1>آزمون تمام شد!</h1>
+ <div class="stat">${q.score} / ${total}</div>
+ <p class="muted">زمان: ${formatTime(q.seconds)}</p>
+ <p>⭐ ${xp} امتیاز تجربه دریافت کردی.</p>
+ <p>🪙 ${q.score*5} سکه دریافت کردی.</p>
+ <button onclick="navigate('quiz')">بازگشت به آزمون‌ها</button>
+ </div>`;
+ activeQuiz=null;
+}
+function stopQuiz(){
+ clearInterval(quizTimer);activeQuiz=null;navigate("quiz");
+}
+
+/* ---------- PLANNER ---------- */
+function plannerPage(){
+ const tasks=me().tasks;
+ const done=tasks.filter(t=>t.done).length;
+ return `${pageHeader("برنامه‌ریز شخصی 📅","کارهایت را بنویس، اولویت بده و پیشرفتت را ببین.")}
+ <div class="card">
+ <h3>➕ افزودن وظیفه</h3>
+ <input id="taskText" placeholder="عنوان کار...">
+ <div class="grid">
+  <select id="taskPriority"><option value="معمولی">اولویت معمولی</option><option value="مهم">مهم</option><option value="فوری">فوری</option></select>
+  <input id="taskDate" type="date">
+ </div>
+ <button onclick="addTask()">ثبت وظیفه</button>
+ </div>
+ <div class="card section">
+ <div class="between"><h3>فهرست وظایف</h3><span class="tag">${done} از ${tasks.length} انجام شده</span></div>
+ <div class="progress"><span style="width:${tasks.length?done/tasks.length*100:0}%"></span></div>
+ ${tasks.length?tasks.map((t,i)=>`
+ <div class="row-item">
+ <div style="flex:1"><b class="${t.done?"task-done":""}">${esc(t.text)}</b><div class="muted small">${esc(t.priority)} · ${esc(t.date||"بدون تاریخ")}</div></div>
+ <div class="flex"><button class="secondary" onclick="toggleTask(${i})">${t.done?"↩":"✓"}</button><button class="danger" onclick="removeTask(${i})">×</button></div>
+ </div>`).join(""):"<div class='empty'>هنوز وظیفه‌ای ثبت نکردی.</div>"}
+ </div>`;
+}
+function addTask(){
+ const text=document.getElementById("taskText").value.trim();
+ if(!text){notify("عنوان کار را بنویس.");return}
+ me().tasks.unshift({
+  text,priority:document.getElementById("taskPriority").value,
+  date:document.getElementById("taskDate").value,done:false
+ });
+ saveDB();notify("وظیفه اضافه شد.");renderPage();
+}
+function toggleTask(i){
+ const t=me().tasks[i];t.done=!t.done;
+ if(t.done){addXP(10);addCoins(3);notify("وظیفه انجام شد! +10 XP")}
+ saveDB();renderPage();
+}
+function removeTask(i){me().tasks.splice(i,1);saveDB();renderPage()}
+
+/* ---------- MISSIONS ---------- */
+const missionList=[
+ ["📚","مطالعه‌ی روزانه","حداقل ۲۵ دقیقه مطالعه کن",25,15],
+ ["🧠","ذهن آماده","یک آزمون انجام بده",20,10],
+ ["📝","یادداشت‌بردار","یک یادداشت ذخیره کن",10,5],
+ ["🎯","برنامه‌ریز","یک وظیفه ثبت کن",10,5],
+ ["🤖","گفتگو با Niki","یک سؤال از دستیار بپرس",10,5]
+];
+function missionsPage(){
+ return `${pageHeader("مأموریت‌ها 🎯","چالش‌ها را انجام بده و جایزه بگیر.")}
+ <div class="grid">${missionList.map((m,i)=>{
+ const done=me().completed.includes("mission_"+i);
+ return `<div class="card"><div class="badge-icon">${m[0]}</div><span class="tag">${done?"COMPLETED":"DAILY CHALLENGE"}</span><h3>${m[1]}</h3><p class="muted small">${m[2]}</p><p>⭐ ${m[3]} XP · 🪙 ${m[4]} سکه</p><button ${done?"disabled":""} onclick="completeMission(${i})">${done?"انجام شده":"دریافت جایزه"}</button></div>`;
+ }).join("")}</div>`;
+}
+function completeMission(i){
+ const m=missionList[i];
+ if(claimOnce("mission_"+i,m[3],m[4]))notify("جایزه مأموریت دریافت شد!");
+ renderPage();
+}
+
+/* ---------- COMPETITION ---------- */
+function competitionPage(){
+ const u=me(),accuracy=u.totalQuiz?Math.round(u.totalCorrect/Math.max(1,u.totalQuiz*3)*100):0;
+ return `${pageHeader("رکورد و رقابت 🏆","عملکرد خودت را بررسی کن و رکوردت را بهتر کن.")}
+ <div class="grid">
+ ${cardStat("🧠","QUIZZES",u.totalQuiz,"آزمون‌های تکمیل‌شده")}
+ ${cardStat("🎯","CORRECT",u.totalCorrect,"پاسخ‌های درست")}
+ ${cardStat("⏱️","TIME",u.studyMinutes+"m","زمان مطالعه")}
+ ${cardStat("🏅","BADGES",u.badges.length,"نشان‌های کسب‌شده")}
+ </div>
+ <div class="card section"><h3>📊 تاریخچه آزمون‌ها</h3>
+ ${u.history.length?u.history.slice(0,10).map(h=>`<div class="row-item"><span>${esc(h.subject)}</span><b>${h.score}/${h.total}</b><span class="muted small">${h.date}</span></div>`).join(""):"<div class='empty'>هنوز آزمونی انجام ندادی.</div>"}
+ </div>
+ <p class="muted small">این بخش در نسخه‌ی فعلی رکورد شخصی را نمایش می‌دهد؛ جدول رتبه‌بندی کاربران مختلف هنوز به سرور مشترک نیاز دارد.</p>`;
+}
+
+/* ---------- NOTES ---------- */
+function notesPage(){
+ return `${pageHeader("دفتر یادداشت 📝","نکته‌ها، ایده‌ها و خلاصه‌های درسی‌ات را ذخیره کن.")}
+ <div class="card"><h3>یادداشت جدید</h3><input id="noteTitle" placeholder="عنوان یادداشت">
+ <textarea id="noteBody" rows="4" placeholder="متن یادداشت..."></textarea>
+ <button onclick="addNote()">ذخیره یادداشت</button></div>
+ <input class="section" id="noteSearch" placeholder="🔎 جست‌وجو در یادداشت‌ها..." oninput="filterNotes()">
+ <div class="grid section" id="notesGrid">${noteCards(me().notes)}</div>`;
+}
+function noteCards(notes){
+ return notes.length?notes.map((n,i)=>`<div class="card"><span class="tag">${esc(n.date)}</span><h3>${esc(n.title)}</h3><p style="white-space:pre-wrap;line-height:1.9">${esc(n.body)}</p><button class="danger" onclick="deleteNote(${i})">حذف یادداشت</button></div>`).join(""):"<div class='empty'>یادداشتی ثبت نشده.</div>";
+}
+function addNote(){
+ const title=document.getElementById("noteTitle").value.trim();
+ const body=document.getElementById("noteBody").value.trim();
+ if(!title||!body){notify("عنوان و متن یادداشت را وارد کن.");return}
+ me().notes.unshift({title,body,date:todayKey()});
+ addXP(5);saveDB();notify("یادداشت ذخیره شد.");renderPage();
+}
+function deleteNote(i){me().notes.splice(i,1);saveDB();renderPage()}
+function filterNotes(){
+ const q=document.getElementById("noteSearch").value.toLowerCase();
+ const list=me().notes.map((n,i)=>({...n,index:i})).filter(n=>(n.title+" "+n.body).toLowerCase().includes(q));
+ document.getElementById("notesGrid").innerHTML=list.length?list.map(n=>`<div class="card"><span class="tag">${esc(n.date)}</span><h3>${esc(n.title)}</h3><p style="white-space:pre-wrap">${esc(n.body)}</p><button class="danger" onclick="deleteNote(${n.index})">حذف</button></div>`).join(""):"<div class='empty'>نتیجه‌ای پیدا نشد.</div>";
+}
+
+/* ---------- POMODORO ---------- */
+function focusPage(){
+ return `${pageHeader("اتاق تمرکز ⏱️","با روش پومودورو روی یک کار تمرکز کن.")}
+ <div class="card center">
+ <span class="tag">POMODORO TIMER</span>
+ <div class="timer" id="timerDisplay">${formatTime(timerSeconds)}</div>
+ <div class="flex" style="justify-content:center">
+ <button class="primary" onclick="startTimer()">▶ شروع</button>
+ <button class="secondary" onclick="pauseTimer()">Ⅱ توقف</button>
+ <button class="secondary" onclick="resetTimer()">↻ بازنشانی</button>
+ </div>
+ <div class="divider"></div>
+ <div class="flex" style="justify-content:center">
+ <button class="secondary" onclick="setTimer(25,'focus')">۲۵ دقیقه تمرکز</button>
+ <button class="secondary" onclick="setTimer(5,'break')">۵ دقیقه استراحت</button>
+ <button class="secondary" onclick="setTimer(15,'break')">۱۵ دقیقه استراحت</button>
+ </div>
+ <p class="muted small" id="timerStatus">آماده‌ای؟ شروع کن!</p>
+ </div>
+ <div class="card section"><h3>چرا پومودورو؟</h3><p class="muted">مطالعه را به بازه‌های کوتاه تقسیم کن. بعد از هر بازه، کمی استراحت داشته باش تا تمرکزت حفظ شود.</p></div>`;
+}
+function formatTime(seconds){
+ return String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+}
+function updateTimerUI(){
+ const el=document.getElementById("timerDisplay");if(el)el.textContent=formatTime(timerSeconds);
+}
+function setTimer(minutes,mode){
+ stopTimer();timerMode=mode;timerSeconds=minutes*60;renderPage();
+}
+function startTimer(){
+ if(timerHandle)return;
+ timerHandle=setInterval(()=>{
+  timerSeconds--;updateTimerUI();
+  if(timerSeconds<=0){
+   stopTimer();
+   if(timerMode==="focus"){
+    me().studyMinutes+=25;addXP(25);addCoins(10);
+    notify("جلسه تمرکز تمام شد! +25 XP");
+   }else notify("زمان استراحت تمام شد!");
+   timerSeconds=timerMode==="focus"?25*60:5*60;
+   saveDB();renderPage();
+  }
+ },1000);
+ const status=document.getElementById("timerStatus");
+ if(status)status.textContent="زمان‌سنج فعال است.";
+}
+function pauseTimer(){
+ stopTimer();
+ const status=document.getElementById("timerStatus");
+ if(status)status.textContent="زمان‌سنج متوقف شد.";
+}
+function stopTimer(){clearInterval(timerHandle);timerHandle=null}
+function resetTimer(){stopTimer();timerSeconds=timerMode==="focus"?25*60:5*60;renderPage()}
+
+/* ---------- OFFLINE STUDY ASSISTANT ---------- */
+function assistantPage(){
+ return `${pageHeader("Niki AI Assistant 🤖","همراه آموزشی تو برای یادگیری، تمرین و حل مسئله.")}
+ <div class="card">
+ <div class="between"><div><h3>✧ Niki Study Assistant</h3><span class="tag">OFFLINE ENGINE</span></div><button class="secondary" onclick="clearChat()">پاک کردن گفتگو</button></div>
+ <div class="chat" id="chatBox"></div>
+ <div class="chat-input"><input id="chatInput" placeholder="سؤال درسی‌ات را بنویس..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="primary" onclick="sendMessage()">ارسال ↑</button></div>
+ <div class="flex section">
+ <button class="secondary" onclick="quickAsk('چگالی چیست؟')">چگالی چیست؟</button>
+ <button class="secondary" onclick="quickAsk('برای من سؤال ریاضی بساز')">ساخت تمرین</button>
+ <button class="secondary" onclick="quickAsk('۲x+۴=۱۰')">حل معادله</button>
+ <button class="secondary" onclick="quickAsk('چطور بهتر درس بخوانم؟')">روش مطالعه</button>
+ </div>
+ </div>
+ <div class="card section"><h3>دستیار Niki چه کار می‌کند؟</h3>
+ <div class="grid"><div>📘 توضیح مفاهیم</div><div>➗ حل معادله‌های ساده</div><div>🧠 ساخت تمرین</div><div>🎯 پیشنهاد روش مطالعه</div></div>
+ <p class="muted small section">این موتور به‌صورت آفلاین و قانون‌محور کار می‌کند و مدل زبانی عمومی نیست. ممکن است برای سؤال‌های خارج از موضوعات تعریف‌شده پاسخ دقیقی نداشته باشد.</p>
+ </div>`;
+}
+function renderChat(){
+ const box=document.getElementById("chatBox");if(!box)return;
+ if(!me().chat.length){
+  me().chat.push({role:"bot",text:`سلام ${me().name}! 👋\nمن دستیار آموزشی Niki هستم.\nمی‌توانیم با هم درس بخوانیم، تمرین حل کنیم یا آزمون بسازیم.\nاولین سؤالت چیه؟`});
+  saveDB();
+ }
+ box.innerHTML=me().chat.map(m=>`<div class="msg ${m.role==="user"?"user":"bot"}">${esc(m.text)}</div>`).join("");
+ box.scrollTop=box.scrollHeight;
+}
+function sendMessage(){
+ const input=document.getElementById("chatInput");
+ if(!input)return;
+ const text=input.value.trim();if(!text)return;
+ me().chat.push({role:"user",text});
+ const answer=offlineAI(text);
+ me().chat.push({role:"bot",text:answer});
+ input.value="";addXP(2);saveDB();renderChat();
+}
+function quickAsk(text){
+ const input=document.getElementById("chatInput");
+ if(input){input.value=text;sendMessage()}
+}
+function clearChat(){me().chat=[];saveDB();renderChat()}
+
+function offlineAI(raw){
+ const t=raw.toLowerCase().replace(/[؟?]/g,"").trim();
+ const grade=me().grade;
+ if(/سلام|درود|hello/.test(t))return `سلام ${me().name}! 🌱\nامروز قراره چه چیزی یاد بگیریم؟`;
+ if(/خداحافظ|فعلا|بای/.test(t))return "فعلاً! امیدوارم روز پرباری داشته باشی. هر وقت خواستی می‌توانیم دوباره تمرین کنیم.";
+ if(/چه کار|چیکار|قابلیت|کمک میکنی/.test(t))return "من می‌توانم:\n• بعضی مفاهیم علوم و ریاضی را توضیح بدهم.\n• معادله‌های ساده را حل کنم.\n• سؤال تمرینی بسازم.\n• روش مطالعه پیشنهاد بدهم.\n• درباره‌ی موضوعات آموزشی مشخص راهنمایی کنم.";
+ if(/چگالی/.test(t))return "📘 چگالی چیست؟\nچگالی نشان می‌دهد در یک حجم مشخص، چه مقدار جرم وجود دارد.\n\nفرمول:\nچگالی = جرم ÷ حجم\n\nمثال:\nاگر جرم جسم ۲۰ گرم و حجم آن ۵ سانتی‌متر مکعب باشد:\n۲۰ ÷ ۵ = ۴\n\nچگالی = ۴ گرم بر سانتی‌متر مکعب.";
+ if(/جرم و وزن|تفاوت جرم|وزن چیست|جرم چیست/.test(t))return "جرم مقدار ماده‌ی تشکیل‌دهنده‌ی جسم است و با کیلوگرم اندازه‌گیری می‌شود.\nوزن نیروی گرانش وارد بر جسم است و واحد آن نیوتون است.\n\nجرم با تغییر مکان تقریباً ثابت می‌ماند، اما وزن با تغییر گرانش تغییر می‌کند.";
+ if(/فتوسنتز/.test(t))return "🌿 فتوسنتز فرایندی است که گیاهان با کمک نور خورشید، آب و کربن‌دی‌اکسید مواد غذایی می‌سازند و اکسیژن آزاد می‌کنند.\nاین فرایند عمدتاً در کلروپلاست سلول‌های گیاهی انجام می‌شود.";
+ if(/اتم|مولکول/.test(t))return "اتم کوچک‌ترین واحد یک عنصر است که ویژگی‌های آن عنصر را حفظ می‌کند.\nمولکول از پیوند دو یا چند اتم ساخته می‌شود.\nمثلاً مولکول آب از دو اتم هیدروژن و یک اتم اکسیژن تشکیل شده است.";
+ if(/نیرو|قانون نیوتون/.test(t))return "نیرو یک اثر کششی یا فشاری است که می‌تواند حرکت یا شکل جسم را تغییر دهد.\nواحد نیرو نیوتون است.\n\nقانون دوم نیوتون:\nF = m × a\nیعنی نیرو برابر جرم ضربدر شتاب است.";
+ if(/کسر/.test(t))return "برای جمع کسرها ابتدا مخرج مشترک پیدا می‌کنیم.\nمثال:\n۱/۲ + ۱/۴\n= ۲/۴ + ۱/۴\n= ۳/۴";
+ if(/فتوسنتز|گیاه/.test(t))return "گیاهان برای رشد به نور، آب و مواد معدنی نیاز دارند. فتوسنتز یکی از مهم‌ترین فرایندهای تأمین غذای گیاه است.";
+ if(/معادله|حل کن|x=|ایکس/.test(t)){
+  const result=solveEquation(raw);
+  if(result)return result;
+  return "برای حل معادله، لطفاً آن را به شکل ساده بنویس.\nمثلاً:\n2x+4=10\n\nاین نسخه معادله‌های خطی ساده را حل می‌کند.";
+ }
+ if(/آزمون|سوال بساز|تمرین بده|کوییز/.test(t)){
+  const subject=detectSubject(t);
+  return `🧠 تمرین ${subject}\n\n${getPractice(subject)}\n\nپاسخت را بنویس تا بتوانیم آن را بررسی کنیم.`;
+ }
+ if(/انگلیسی|english|معنی/.test(t))return "کلمه یا جمله‌ی انگلیسی را بنویس تا درباره‌ی معنی آن راهنمایی‌ات کنم.\nمثلاً Beautiful یعنی زیبا.";
+ if(/فعل|اسم|صفت|دستور زبان/.test(t))return "در دستور زبان فارسی:\nاسم: نام انسان، مکان، چیز یا مفهوم.\nفعل: انجام کار یا روی دادن حالت.\nصفت: ویژگی اسم را بیان می‌کند.\n\nاگر جمله‌ای داری بفرست تا بررسی کنیم.";
+ if(/برنامه|چطور درس|مطالعه کنم|درس بخونم/.test(t))return "📚 یک روش مطالعه‌ی ساده:\n۱. یک مبحث کوچک انتخاب کن.\n۲. ۲۵ دقیقه با تمرکز مطالعه کن.\n۳. ۵ دقیقه استراحت کن.\n۴. بدون نگاه به کتاب، نکته‌ها را مرور کن.\n۵. چند تمرین حل کن.\n\nاز یک هدف کوچک شروع کن.";
+ if(/خسته|حوصله|انگیزه/.test(t))return "لازم نیست همیشه با انرژی زیاد شروع کنی. یک کار کوچک و قابل انجام انتخاب کن؛ مثلاً فقط ۱۰ دقیقه مرور. بعد از شروع، تصمیم گرفتن برای ادامه راحت‌تر می‌شود.";
+ if(/پایه|کلاس/.test(t))return `پایه‌ی ثبت‌شده‌ی تو ${grade} است. پاسخ‌ها را تا جای ممکن ساده و متناسب با همین پایه تنظیم می‌کنم.`;
+ return `سؤالت را متوجه شدم، اما هنوز پاسخ مشخصی برای این موضوع در بانک آفلاین من تعریف نشده.\n\nبرای نتیجه بهتر، موضوع را دقیق‌تر بنویس.\nمثلاً:\n• چگالی چیست؟\n• تفاوت جرم و وزن چیست؟\n• فتوسنتز را توضیح بده.\n• معادله‌ی 2x+4=10 را حل کن.\n\nاین دستیار فعلاً به مدل هوش مصنوعی آنلاین وصل نیست.`;
+}
+function detectSubject(t){
+ if(/علوم|چگالی|اتم|نیرو|فتوسنتز/.test(t))return "علوم";
+ if(/فارسی|فعل|اسم/.test(t))return "فارسی";
+ if(/انگلیسی|english/.test(t))return "زبان انگلیسی";
+ if(/فیزیک/.test(t))return "فیزیک";
+ return "ریاضی";
+}
+function getPractice(subject){
+ const q={
+ "ریاضی":"اگر ۲x + ۴ = ۱۲ باشد، x چند است؟",
+ "علوم":"چرا اندازه‌گیری در علوم اهمیت دارد؟",
+ "فارسی":"در جمله‌ی «دانش‌آموز کتاب می‌خواند» فعل کدام است؟",
+ "زبان انگلیسی":"معنی واژه‌ی Beautiful چیست؟",
+ "فیزیک":"واحد اندازه‌گیری نیرو چیست؟"
+ };
+ return q[subject]||q["ریاضی"];
+}
+function solveEquation(text){
+ let s=text.replace(/×/g,"*").replace(/−/g,"-").replace(/\s/g,"");
+ const m=s.match(/^([+-]?\d*\.?\d*)x([+-]\d+\.?\d*)?=([+-]?\d+\.?\d*)$/i);
+ if(!m)return null;
+ let a=m[1],b=Number(m[2]||0),c=Number(m[3]);
+ if(a===""||a==="+")a=1;
+ else if(a==="-")a=-1;
+ else a=Number(a);
+ if(!Number.isFinite(a)||a===0||!Number.isFinite(c))return null;
+ const x=(c-b)/a;
+ return `حل مرحله‌به‌مرحله:\n\n${text}\n\nابتدا عدد ثابت را به طرف دیگر می‌بریم:\n${a}x = ${c-b}\n\nحالا دو طرف را بر ${a} تقسیم می‌کنیم:\n\nx = ${x}\n\nپاسخ نهایی: x = ${x} ✅`;
+}
+
+/* ---------- BADGES ---------- */
+const badgeList=[
+ ["🌱","اولین قدم","اولین ورود به Niki"],
+ ["🧠","ذهن فعال","اولین آزمون"],
+ ["📝","نویسنده","ثبت اولین یادداشت"],
+ ["⏱️","متمرکز","اولین جلسه تمرکز"],
+ ["🏆","سطح بالاتر","رسیدن به سطح ۲"]
+];
+function badgesPage(){
+ const u=me();
+ const earned=[
+  true,u.totalQuiz>0,u.notes.length>0,u.studyMinutes>=25,u.level>=2
+ ];
+ return `${pageHeader("دستاوردها 🎖️","نشان‌های ویژه‌ی مسیر یادگیری تو.")}
+ <div class="grid">${badgeList.map((b,i)=>`<div class="card badge-card" style="opacity:${earned[i]?1:.45}">
+ <div class="badge-icon">${b[0]}</div><h3>${b[1]}</h3><p class="muted small">${b[2]}</p><span class="tag">${earned[i]?"UNLOCKED":"LOCKED"}</span>
+ </div>`).join("")}</div>`;
+}
+
+/* ---------- SHOP ---------- */
+const shopItems=[
+ {name:"نشان ستاره‌ای",icon:"🌟",price:40,desc:"یک نشان ویژه برای پروفایل"},
+ {name:"نشان قهرمان",icon:"🏅",price:75,desc:"برای تلاش‌های بیشتر"},
+ {name:"نشان دانشمند",icon:"🔬",price:100,desc:"ویژه‌ی علاقه‌مندان علم"},
+ {name:"نشان افسانه‌ای",icon:"👑",price:150,desc:"یک جایزه‌ی کمیاب"}
+];
+function shopPage(){
+ return `${pageHeader("فروشگاه Niki 🛍️","سکه‌هایت را برای جایزه‌های ویژه خرج کن.")}
+ <div class="card section"><div class="between"><h3>کیف پول من</h3><span class="stat">🪙 ${me().coins}</span></div></div>
+ <div class="grid section">${shopItems.map((it,i)=>{
+ const bought=me().purchases.includes(i);
+ return `<div class="card center"><div class="badge-icon">${it.icon}</div><h3>${it.name}</h3><p class="muted small">${it.desc}</p><p>🪙 ${it.price}</p><button ${bought?"disabled":""} onclick="buyItem(${i})">${bought?"خریداری شده":"خرید جایزه"}</button></div>`;
+ }).join("")}</div>`;
+}
+function buyItem(i){
+ const item=shopItems[i],u=me();
+ if(u.purchases.includes(i)){notify("این جایزه را قبلاً خریدی.");return}
+ if(u.coins<item.price){notify("سکه‌ی کافی نداری.");return}
+ u.coins-=item.price;u.purchases.push(i);u.badges.push(item.name);
+ saveDB();notify("جایزه با موفقیت خریداری شد!");renderPage();
+}
+
+/* ---------- PROFILE ---------- */
+function profilePage(){
+ const u=me();
+ return `${pageHeader("پروفایل من 👤","اطلاعات حساب و عملکرد آموزشی.")}
+ <div class="card">
+ <div class="between"><div class="flex"><div class="avatar" style="width:60px;height:60px;font-size:24px">${esc(u.name.slice(0,1))}</div><div><h2>${esc(u.name)}</h2><span class="muted small">@${esc(u.username)}</span></div></div><span class="tag">LEVEL ${u.level}</span></div>
+ <div class="divider"></div>
+ <div class="grid">
+ <div><span class="muted small">پایه تحصیلی</span><h3>${esc(u.grade)}</h3></div>
+ <div><span class="muted small">سن</span><h3>${esc(u.age||"ثبت نشده")}</h3></div>
+ <div><span class="muted small">XP</span><h3>${u.xp}</h3></div>
+ <div><span class="muted small">سکه</span><h3>${u.coins}</h3></div>
+ </div></div>
+ <div class="card section"><h3>✏️ ویرایش نام نمایشی</h3><input id="editName" value="${esc(u.name)}"><button onclick="saveProfile()">ذخیره تغییرات</button></div>`;
+}
+function saveProfile(){
+ const value=document.getElementById("editName").value.trim();
+ if(!value){notify("نام نمی‌تواند خالی باشد.");return}
+ me().name=value;saveDB();updateHeader();renderPage();notify("پروفایل به‌روزرسانی شد.");
+}
+
+/* ---------- SETTINGS ---------- */
+function settingsPage(){
+ return `${pageHeader("تنظیمات ⚙️","ظاهر و داده‌های Niki را مدیریت کن.")}
+ <div class="card"><h3>🎨 انتخاب پوسته</h3>
+ <div class="grid">
+ <button class="secondary" onclick="setTheme('green')">🟢 مشکی و سبز</button>
+ <button class="secondary" onclick="setTheme('blue')">💗 آبی و صورتی</button>
+ <button class="secondary" onclick="setTheme('light')">⚪ سفید و مشکی</button>
+ <button class="secondary" onclick="setTheme('purple')">🟣 بنفش و مشکی</button>
+ </div></div>
+ <div class="card section"><h3>💾 مدیریت اطلاعات</h3><p class="muted small">می‌توانی از اطلاعات حساب خودت یک نسخه پشتیبان تهیه کنی.</p>
+ <div class="actions"><button onclick="exportData()">دانلود نسخه پشتیبان</button><button class="secondary" onclick="document.getElementById('importFile').click()">بازیابی اطلاعات</button><input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importData(event)"></div>
+ </div>
+ <div class="card section"><h3>ℹ️ درباره برنامه</h3>
+ <p class="muted">Niki یک پلتفرم آموزشی بازی‌وارسازی‌شده برای یادگیری، تمرین، برنامه‌ریزی و پیگیری پیشرفت دانش‌آموزان است.</p>
+ <span class="tag">VERSION 2.0 ULTIMATE</span>
+ </div>
+ <div class="card section"><h3>⚠️ حذف حساب</h3><p class="muted small">این کار اطلاعات حساب فعلی را از مرورگر حذف می‌کند.</p><button class="danger" onclick="deleteAccount()">حذف حساب فعلی</button></div>`;
+}
+function setTheme(theme){
+ me().theme=theme;saveDB();applyTheme();notify("پوسته تغییر کرد.");renderPage();
+}
+function applyTheme(){
+ document.body.classList.remove("theme-blue","theme-light","theme-purple");
+ if(me().theme==="blue")document.body.classList.add("theme-blue");
+ if(me().theme==="light")document.body.classList.add("theme-light");
+ if(me().theme==="purple")document.body.classList.add("theme-purple");
+}
+function exportData(){
+ const data=JSON.stringify({[currentUser]:me()},null,2);
+ const blob=new Blob([data],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="niki-backup.json";a.click();
+ URL.revokeObjectURL(url);
+ notify("نسخه پشتیبان آماده شد.");
+}
+function importData(event){
+ const file=event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   const imported=data[currentUser]||data;
+   if(!imported.name||!Array.isArray(imported.tasks))throw new Error();
+   database[currentUser]={...defaultAccount(imported.name,currentUser,me().password,imported.age,imported.grade),...imported};
+   saveDB();notify("اطلاعات بازیابی شد.");launch();
+  }catch{notify("فایل پشتیبان معتبر نیست.")}
+ };
+ reader.readAsText(file);
+}
+function deleteAccount(){
+ if(!confirm("از حذف دائمی حساب مطمئنی؟"))return;
+ delete database[currentUser];saveDB();logout();
+}
+
+/* ---------- INITIALIZATION ---------- */
+function renderPageSafe(){
+ try{renderPage()}catch(error){
+  console.error(error);
+  document.getElementById("view").innerHTML="<div class='card'>مشکلی در نمایش این صفحه رخ داد. صفحه را دوباره باز کن.</div>";
+ }
+}
+</script>
+</body>
+</html>
+
+/* ---------- NIKI AI 3.0 | SMART OFFLINE ENGINE ---------- */
+
+let aiPendingQuiz = null;
+let aiLastTopic = "";
+let aiLastAnswer = "";
+
+function normalizeAI(text){
+ return String(text || "")
+ .toLowerCase()
+ .replace(/[ي]/g,"ی")
+ .replace(/[ك]/g,"ک")
+ .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+ .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+ .replace(/[\u200c\u200f]/g,"")
+ .replace(/[؟?!،؛]/g," ")
+ .replace(/\s+/g," ")
+ .trim();
+}
+
+function aiPreviousMessages(){
+ return me().chat.slice(0,-1).filter(m=>m.role==="user");
+}
+
+function aiSay(text){
+ aiLastAnswer=text;
+ return text;
+}
+
+function aiMathExpression(text){
+ let s=normalizeAI(text)
+ .replace(/حاصل/g,"")
+ .replace(/چند میشه/g,"")
+ .replace(/چقدر میشه/g,"")
+ .replace(/برابر است با/g,"")
+ .replace(/×/g,"*")
+ .replace(/÷/g,"/")
+ .replace(/x/g,"*")
+ .replace(/ضربدر/g,"*")
+ .replace(/تقسیم بر/g,"/")
+ .replace(/بعلاوه|به علاوه/g,"+")
+ .replace(/منهای/g,"-")
+ .replace(/به توان/g,"**")
+ .replace(/[^0-9+\-*/().% ]/g,"")
+ .trim();
+
+ if(!s || !/[0-9]/.test(s))return null;
+
+ const tokens=s.match(/\d+(?:\.\d+)?|[+\-*/().%]/g);
+ if(!tokens || tokens.join("")!==s.replace(/\s/g,""))return null;
+
+ let pos=0;
+
+ function expression(){
+  let value=term();
+  while(tokens[pos]==="+" || tokens[pos]==="-"){
+   const op=tokens[pos++];
+   const right=term();
+   value=op==="+"?value+right:value-right;
+  }
+  return value;
+ }
+
+ function term(){
+  let value=factor();
+  while(["*","/","%"].includes(tokens[pos])){
+   const op=tokens[pos++];
+   const right=factor();
+   if((op==="/" || op==="%") && right===0)throw Error("تقسیم بر صفر ممکن نیست.");
+   value=op==="*"?value*right:op==="/"?value/right:value%right;
+  }
+  return value;
+ }
+
+ function factor(){
+  if(tokens[pos]==="-"){pos++;return -factor()}
+  if(tokens[pos]==="+"){pos++;return factor()}
+  if(tokens[pos]==="("){
+   pos++;
+   const value=expression();
+   if(tokens[pos++]!==")")throw Error("پرانتزها کامل نیستند.");
+   return value;
+  }
+  const token=tokens[pos++];
+  if(!token || !/^\d+(?:\.\d+)?$/.test(token))throw Error("عبارت ریاضی معتبر نیست.");
+  return Number(token);
+ }
+
+ try{
+  const result=expression();
+  if(pos!==tokens.length || !Number.isFinite(result))return null;
+  return result;
+ }catch(error){
+  return error.message || null;
+ }
+}
+
+function aiSolveEquation(raw){
+ let s=normalizeAI(raw)
+ .replace(/حل کن|حل معادله|معادله/g,"")
+ .replace(/معادله ی/g,"")
+ .replace(/×/g,"*")
+ .replace(/\s/g,"");
+
+ s=s.replace(/(\d)(x)/g,"$1*x");
+
+ const match=s.match(/^(.+)=([^=]+)$/);
+ if(!match)return null;
+
+ const left=match[1];
+ const right=match[2];
+
+ function parseLinear(expression){
+  expression=expression.replace(/-/g,"+-");
+  if(expression.startsWith("+"))expression=expression.slice(1);
+
+  let a=0,b=0;
+  const parts=expression.split("+").filter(Boolean);
+
+  for(let part of parts){
+   if(part.includes("*x")){
+    let coefficient=part.replace("*x","");
+    if(coefficient==="")coefficient="1";
+    if(coefficient==="-")coefficient="-1";
+    if(!/^[+-]?\d*\.?\d+$/.test(coefficient))return null;
+    a+=Number(coefficient);
+   }else if(part.endsWith("x")){
+    let coefficient=part.slice(0,-1);
+    if(coefficient==="")coefficient="1";
+    if(coefficient==="-")coefficient="-1";
+    if(!/^[+-]?\d*\.?\d+$/.test(coefficient))return null;
+    a+=Number(coefficient);
+   }else{
+    if(!/^[+-]?\d*\.?\d+$/.test(part))return null;
+    b+=Number(part);
+   }
+  }
+  return {a,b};
+ }
+
+ const L=parseLinear(left);
+ const R=parseLinear(right);
+ if(!L||!R)return null;
+
+ const coefficient=L.a-R.a;
+ const constant=R.b-L.b;
+
+ if(coefficient===0){
+  return constant===0
+   ?"این معادله بی‌نهایت جواب دارد."
+   :"این معادله جواب ندارد.";
+ }
+
+ const x=constant/coefficient;
+ const result=Number(x.toFixed(6));
+
+ return `🧮 حل مرحله‌به‌مرحله:
+
+معادله:
+${raw}
+
+مرحله اول: عبارت‌های دارای x را در یک طرف قرار می‌دهیم.
+
+${coefficient}x = ${constant}
+
+مرحله دوم: دو طرف را بر ${coefficient} تقسیم می‌کنیم.
+
+x = ${constant} ÷ ${coefficient}
+
+✅ پاسخ نهایی:
+x = ${result}`;
+}
+
+function aiDetectSubject(text){
+ const t=normalizeAI(text);
+
+ if(/ریاضی|عدد|کسر|معادله|جبر|هندسه|مربع|مثلث/.test(t))return "ریاضی";
+ if(/علوم|چگالی|جرم|حجم|اندازه گیری|فتوسنتز/.test(t))return "علوم";
+ if(/فیزیک|نیرو|سرعت|شتاب|انرژی|حرکت/.test(t))return "فیزیک";
+ if(/شیمی|اتم|مولکول|عنصر|اکسیژن|واکنش/.test(t))return "شیمی";
+ if(/زیست|سلول|گیاه|بدن|جاندار/.test(t))return "زیست‌شناسی";
+ if(/فارسی|فعل|اسم|صفت|قید|ادبیات/.test(t))return "فارسی";
+ if(/انگلیسی|english|گرامر|معنی/.test(t))return "زبان انگلیسی";
+ if(/عربی/.test(t))return "عربی";
+
+ return "ریاضی";
+}
+
+const aiKnowledge={
+ "چگالی":`📘 چگالی چیست؟
+
+چگالی نشان می‌دهد در یک حجم مشخص، چه مقدار جرم وجود دارد.
+
+فرمول:
+چگالی = جرم ÷ حجم
+
+مثال:
+جرم جسم ۲۰ گرم و حجم آن ۵ سانتی‌متر مکعب است.
+
+۲۰ ÷ ۵ = ۴
+
+پس چگالی برابر ۴ گرم بر سانتی‌متر مکعب است.
+
+نکته: اگر جرم ثابت باشد، هرچه حجم کمتر شود، چگالی بیشتر می‌شود.`,
+
+ "جرم":`⚖️ تفاوت جرم و وزن
+
+جرم:
+- مقدار ماده‌ی تشکیل‌دهنده‌ی جسم است.
+- واحد آن کیلوگرم است.
+- با تغییر مکان تغییر نمی‌کند.
+
+وزن:
+- نیروی گرانش وارد بر جسم است.
+- واحد آن نیوتون است.
+- با تغییر گرانش تغییر می‌کند.
+
+فرمول وزن:
+وزن = جرم × شتاب گرانش`,
+
+ "فتوسنتز":`🌱 فتوسنتز چیست؟
+
+گیاهان با استفاده از نور خورشید، آب و کربن‌دی‌اکسید، مواد غذایی تولید می‌کنند.
+
+در این فرایند اکسیژن نیز آزاد می‌شود.
+
+مواد لازم:
+۱. نور خورشید
+۲. آب
+۳. کربن‌دی‌اکسید
+
+محل اصلی انجام این فرایند در سلول گیاهی، کلروپلاست است.`,
+
+ "اتم":`⚛️ اتم و مولکول
+
+اتم کوچک‌ترین واحد یک عنصر است که ویژگی‌های آن عنصر را حفظ می‌کند.
+
+مولکول از اتصال دو یا چند اتم تشکیل می‌شود.
+
+مثال:
+آب دارای دو اتم هیدروژن و یک اتم اکسیژن است.
+
+فرمول شیمیایی آب: H₂O`,
+
+ "نیرو":`⚡ نیرو چیست؟
+
+نیرو می‌تواند باعث تغییر حرکت، سرعت، جهت یا شکل یک جسم شود.
+
+واحد نیرو نیوتون است.
+
+قانون دوم نیوتون:
+
+F = m × a
+
+F: نیرو
+m: جرم
+a: شتاب
+
+مثال:
+اگر جرم جسم ۲ کیلوگرم و شتاب آن ۳ متر بر مجذور ثانیه باشد:
+
+F = 2 × 3 = 6 N`,
+
+ "کسر":`➗ آموزش کسرها
+
+برای جمع کسرهایی که مخرج متفاوت دارند، ابتدا مخرج مشترک می‌گیریم.
+
+مثال:
+
+۱/۲ + ۱/۴
+
+۱/۲ را به ۲/۴ تبدیل می‌کنیم.
+
+۲/۴ + ۱/۴ = ۳/۴
+
+پس جواب برابر ۳/۴ است.`,
+
+ "سلول":`🧬 سلول چیست؟
+
+سلول واحد بنیادی ساختار و عملکرد موجودات زنده است.
+
+بخش‌های مهم سلول:
+۱. غشای سلولی
+۲. سیتوپلاسم
+۳. هسته
+
+سلول‌های گیاهی معمولاً دیواره‌ی سلولی و کلروپلاست نیز دارند.`,
+
+ "انرژی":`🔋 انرژی چیست؟
+
+انرژی توانایی انجام کار یا ایجاد تغییر است.
+
+انواع انرژی:
+- جنبشی
+- پتانسیل
+- گرمایی
+- الکتریکی
+- شیمیایی
+- نورانی
+
+انرژی از بین نمی‌رود و از شکلی به شکل دیگر تبدیل می‌شود.`,
+
+ "فعل":`📖 فعل چیست؟
+
+فعل کلمه‌ای است که انجام کار یا روی دادن حالتی را نشان می‌دهد.
+
+مثال:
+دانش‌آموز کتاب می‌خواند.
+
+فعل: می‌خواند
+
+اسم:
+نام انسان، مکان، چیز یا مفهوم را بیان می‌کند.
+
+صفت:
+ویژگی یک اسم را بیان می‌کند.
+
+مثال: کتاب زیبا
+زیبا = صفت`
+};
+
+const aiQuestions={
+ "ریاضی":[
+  {q:"حاصل ۳ + ۵ × ۲ چیست؟",a:["۱۶","۱۳","۱۰","۸"],c:1,e:"اول ضرب انجام می‌شود: ۵×۲=۱۰، سپس ۳ را اضافه می‌کنیم."},
+  {q:"اگر ۲x + ۴ = ۱۲ باشد، x چند است؟",a:["۲","۳","۴","۶"],c:2,e:"۴ را کم می‌کنیم: ۲x=۸. سپس تقسیم بر ۲: x=۴."},
+  {q:"محیط مربع با ضلع ۶ چقدر است؟",a:["۱۲","۱۸","۲۴","۳۶"],c:2,e:"محیط مربع برابر ۴ برابر ضلع است: ۴×۶=۲۴."}
+ ],
+ "علوم":[
+  {q:"چگالی از تقسیم چه چیزی بر حجم به دست می‌آید؟",a:["جرم","زمان","دما","طول"],c:0,e:"چگالی = جرم ÷ حجم."},
+  {q:"واحد اصلی جرم چیست؟",a:["متر","کیلوگرم","ثانیه","لیتر"],c:1,e:"واحد جرم در دستگاه SI کیلوگرم است."}
+ ],
+ "فارسی":[
+  {q:"در جمله‌ی «علی کتاب می‌خواند» فعل کدام است؟",a:["علی","کتاب","می‌خواند","هیچ‌کدام"],c:2,e:"می‌خواند انجام یک کار را نشان می‌دهد."},
+  {q:"کدام کلمه صفت است؟",a:["زیبا","مدرسه","رفت","دانش‌آموز"],c:0,e:"زیبا ویژگی یک اسم را بیان می‌کند."}
+ ],
+ "زبان انگلیسی":[
+  {q:"معنی Beautiful چیست؟",a:["بزرگ","زیبا","سریع","کوچک"],c:1,e:"Beautiful یعنی زیبا."},
+  {q:"معنی Book چیست؟",a:["کتاب","مداد","در","میز"],c:0,e:"Book یعنی کتاب."}
+ ],
+ "فیزیک":[
+  {q:"واحد اندازه‌گیری نیرو چیست؟",a:["ژول","نیوتون","وات","متر"],c:1,e:"واحد نیرو نیوتون است."}
+ ],
+ "شیمی":[
+  {q:"نماد شیمیایی اکسیژن چیست؟",a:["O","H","C","N"],c:0,e:"نماد اکسیژن O است."}
+ ],
+ "زیست‌شناسی":[
+  {q:"واحد بنیادی موجودات زنده چیست؟",a:["بافت","اندام","سلول","دستگاه"],c:2,e:"سلول واحد بنیادی جانداران است."}
+ ]
+};
+
+function aiMakeQuiz(subject){
+ const list=aiQuestions[subject]||aiQuestions["ریاضی"];
+ const q=list[Math.floor(Math.random()*list.length)];
+
+ aiPendingQuiz={...q,subject};
+ return `🧠 تمرین ${subject}
+
+${q.q}
+
+${q.a.map((a,i)=>`${["الف","ب","ج","د"][i]}) ${a}`).join("\n")}
+
+فقط گزینه یا متن جواب را بنویس.
+من جواب را بررسی می‌کنم!`;
+}
+
+function aiCheckQuiz(text){
+ if(!aiPendingQuiz)return null;
+
+ const answer=normalizeAI(text);
+ const q=aiPendingQuiz;
+ let selected=-1;
+
+ const letters=["الف","ب","ج","د"];
+ for(let i=0;i<4;i++){
+  if(answer===String(i+1) || answer===letters[i] ||
+    answer===normalizeAI(q.a[i])){
+   selected=i;
+   break;
+  }
+ }
+
+ if(selected===-1)return null;
+
+ aiPendingQuiz=null;
+
+ if(selected===q.c){
+  addXP(10);
+  addCoins(3);
+  return `🎉 آفرین! پاسخ کاملاً درست است.
+
+${q.e}
+
+⭐ ۱۰ XP و 🪙 ۳ سکه دریافت کردی.`;
+ }
+
+ return `این بار پاسخ درست نبود، اما اشکالی ندارد!
+
+پاسخ صحیح:
+${letters[q.c]}) ${q.a[q.c]}
+
+توضیح:
+${q.e}
+
+یک بار دیگر امتحان کن!`;
+}
+
+function offlineAI(raw){
+ const t=normalizeAI(raw);
+ const grade=me().grade;
+ const name=me().name;
+
+ if(!t)return "سؤالت را بنویس تا با هم بررسی کنیم.";
+
+ // Check active quiz first
+ const checked=aiCheckQuiz(t);
+ if(checked)return aiSay(checked);
+
+ // Follow-up questions
+ if(/^(چرا|چطور|بیشتر|مثال|مثال بزن|ساده تر|سادهتر|متوجه نشدم|ادامه بده)$/.test(t)){
+  if(!aiLastAnswer)return "اول یک موضوع یا سؤال بنویس تا بتوانم بیشتر توضیح بدهم.";
+
+  if(/مثال/.test(t)){
+   return aiSay("حتماً! یک مثال دیگر:\n\n"+aiLastAnswer+"\n\nاگر خواستی، می‌توانم یک تمرین هم از همین مبحث بسازم.");
+  }
+
+  return aiSay("بیا ساده‌تر بررسی کنیم:\n\n"+aiLastAnswer+"\n\nکدام قسمت را بیشتر توضیح بدهم؟");
+ }
+
+ // Greetings
+ if(/^(سلام|درود|hello|hi|سلام نیکی|سلام خوبی)$/.test(t))
+  return aiSay(`سلام ${name}! 👋🌱
+
+امروز آماده‌ای یک چیز جدید یاد بگیریم؟
+
+می‌توانیم:
+📘 درس بخوانیم
+🧠 آزمون بسازیم
+➗ مسئله حل کنیم
+🎯 برنامه مطالعه بچینیم`);
+
+ if(/^(خداحافظ|فعلا|بای)$/.test(t))
+  return aiSay("فعلاً! موفق باشی و امیدوارم مطالعه‌ی خوبی داشته باشی. 🌱");
+
+ // Capabilities
+ if(/چه کار|چیکار|قابلیت|کمک میکنی|راهنما/.test(t))
+  return aiSay(`من دستیار آموزشی آفلاین Niki هستم.
+
+قابلیت‌ها:
+1. حل عبارت‌های ریاضی
+2. حل معادله‌های خطی ساده
+3. توضیح مفاهیم درسی
+4. ساخت تمرین و بررسی جواب
+5. پیشنهاد روش مطالعه
+6. توضیح دوباره‌ی پاسخ‌ها
+
+پایه‌ی ثبت‌شده‌ی تو: ${grade}
+
+نکته: من مدل زبانی آنلاین نیستم و پاسخ‌هایم بر اساس قابلیت‌ها و اطلاعات داخلی برنامه است.`);
+
+ // Equation
+ if(/معادله|حل کن|ایکس|x=/.test(t)){
+  const result=aiSolveEquation(raw);
+  if(result)return aiSay(result);
+  return aiSay("برای حل معادله، آن را به شکل زیر بنویس:\n\n2x+4=10\n\nمعادله‌های خطی ساده را می‌توانم مرحله‌به‌مرحله حل کنم.");
+ }
+
+ // Math expression
+ if(/حاصل|چند میشه|چقدر میشه|محاسبه کن/.test(t)){
+  const result=aiMathExpression(raw);
+  if(typeof result==="number"){
+   return aiSay(`🧮 محاسبه:
+
+${raw}
+
+پاسخ نهایی:
+
+${Number(result.toFixed(6))} ✅`);
+  }
+  if(typeof result==="string")return aiSay(result);
+ }
+
+ // Knowledge base
+ for(const [key,value] of Object.entries(aiKnowledge)){
+  if(t.includes(key)){
+   aiLastTopic=key;
+   return aiSay(value);
+  }
+ }
+
+ // Quiz generation
+ if(/آزمون|سوال بساز|سؤال بساز|تمرین بده|کوییز|ازم بپرس/.test(t)){
+  const subject=aiDetectSubject(t);
+  return aiSay(aiMakeQuiz(subject));
+ }
+
+ // English
+ if(/انگلیسی|english|معنی/.test(t)){
+  const words={
+   "beautiful":"زیبا",
+   "book":"کتاب",
+   "school":"مدرسه",
+   "friend":"دوست",
+   "teacher":"معلم",
+   "student":"دانش‌آموز",
+   "apple":"سیب",
+   "computer":"رایانه",
+   "water":"آب",
+   "science":"علوم"
+  };
+
+  for(const [word,meaning] of Object.entries(words)){
+   if(t.includes(word)){
+    return aiSay(`${word} یعنی «${meaning}».
+
+مثال:
+I have a ${word}.
+من یک ${meaning} دارم.`);
+   }
+  }
+
+  return aiSay("کلمه یا جمله‌ی انگلیسی را بنویس تا بررسی کنیم.\nمثلاً: Beautiful یا I am a student.");
+ }
+
+ // Study planning
+ if(/برنامه|چطور درس|مطالعه کنم|درس بخونم|درس بخوانم/.test(t)){
+  return aiSay(`📚 برنامه‌ی پیشنهادی مطالعه
+
+۱. ۵ دقیقه: مشخص کردن هدف
+۲. ۲۵ دقیقه: مطالعه‌ی یک مبحث
+۳. ۵ دقیقه: استراحت
+۴. ۱۵ دقیقه: حل تمرین
+۵. ۵ دقیقه: مرور نکات
+
+نکته: به‌جای اینکه فقط متن را چند بار بخوانی، سعی کن آن را با زبان خودت توضیح بدهی.`);
+ }
+
+ // Motivation
+ if(/خسته|حوصله|انگیزه|نمی تونم|نمیتونم/.test(t)){
+  return aiSay(`گاهی شروع کردن سخت‌تر از ادامه دادن است.
+
+یک کار خیلی کوچک انتخاب کن:
+- فقط یک صفحه بخوان.
+- فقط دو تمرین حل کن.
+- فقط نکته‌های مهم را مرور کن.
+
+لازم نیست همه‌چیز را یک‌باره تمام کنی. قدم‌به‌قدم جلو برو. 🌱`);
+ }
+
+ // User profile
+ if(/پایه|کلاس چندم/.test(t)){
+  return aiSay(`پایه‌ی تحصیلی ثبت‌شده در حساب تو: ${grade}
+
+سعی می‌کنم توضیحات را متناسب با همین پایه ساده و قابل فهم بنویسم.`);
+ }
+
+ // Default
+ return aiSay(`سؤالت را دریافت کردم، اما هنوز اطلاعات کافی برای پاسخ دقیق به این موضوع در موتور آفلاین من وجود ندارد.
+
+برای اینکه بهتر راهنمایی‌ات کنم، موضوع را دقیق‌تر بنویس.
+
+مثلاً:
+• چگالی چیست؟
+• تفاوت جرم و وزن چیست؟
+• فتوسنتز را توضیح بده.
+• معادله‌ی 2x+4=10 را حل کن.
+• از من آزمون ریاضی بگیر.
+
+🤖 Niki در این نسخه آفلاین است و به مدل هوش مصنوعی آنلاین وصل نیست.`);
+}
+
+/* ---------- CHAT UI ---------- */
+
+function assistantPage(){
+ return `${pageHeader("Niki AI Assistant 🤖","دستیار آموزشی هوشمند برای یادگیری، تمرین و حل مسئله.")}
+ <div class="card">
+ <div class="between">
+  <div>
+   <h3>✧ Niki Study Assistant</h3>
+   <span class="tag">SMART OFFLINE ENGINE 3.0</span>
+  </div>
+  <button class="secondary" onclick="clearChat()">پاک کردن گفتگو</button>
+ </div>
+
+ <div class="chat" id="chatBox"></div>
+
+ <div class="chat-input">
+  <input id="chatInput" placeholder="سؤال درسی‌ات را بنویس..."
+   onkeydown="if(event.key==='Enter')sendMessage()">
+  <button class="primary" onclick="sendMessage()">ارسال ↑</button>
+ </div>
+
+ <div class="flex section">
+  <button class="secondary" onclick="quickAsk('چگالی چیست؟')">چگالی</button>
+  <button class="secondary" onclick="quickAsk('برای من سؤال ریاضی بساز')">تمرین ریاضی</button>
+  <button class="secondary" onclick="quickAsk('2x+4=10 را حل کن')">حل معادله</button>
+  <button class="secondary" onclick="quickAsk('چطور بهتر درس بخوانم؟')">روش مطالعه</button>
+ </div>
+ </div>
+
+ <div class="grid section">
+  <div class="card">
+   <h3>🧠 آموزش و تمرین</h3>
+   <p class="muted small">توضیح مفاهیم و ساخت تمرین‌های درسی.</p>
+  </div>
+  <div class="card">
+   <h3>➗ حل مسئله</h3>
+   <p class="muted small">محاسبات و معادله‌های خطی ساده.</p>
+  </div>
+  <div class="card">
+   <h3>🎯 یادگیری شخصی</h3>
+   <p class="muted small">توضیحات ساده و متناسب با پایه‌ی تحصیلی.</p>
+  </div>
+ </div>
+
+ <div class="card section">
+  <h3>درباره Niki AI</h3>
+  <p class="muted small">
+  این دستیار به‌صورت آفلاین کار می‌کند و از موتور پاسخ‌گویی داخلی استفاده می‌کند.
+  برای پاسخ‌های عمومی و نامحدود به یک مدل زبانی واقعی و اتصال سرور نیاز است.
+  </p>
+ </div>`;
+}
+
+function renderChat(){
+ const box=document.getElementById("chatBox");
+ if(!box)return;
+
+ if(!me().chat.length){
+  me().chat.push({
+   role:"bot",
+   text:`سلام ${me().name}! 👋
+
+من Niki هستم، دستیار آموزشی تو.
+
+می‌توانیم با هم درس بخوانیم، مسئله حل کنیم یا تمرین انجام بدهیم.
+
+اولین سؤالت چیه؟`
+  });
+  saveDB();
+ }
+
+ box.innerHTML=me().chat.map(m=>
+  `<div class="msg ${m.role==="user"?"user":"bot"}">${esc(m.text)}</div>`
+ ).join("");
+
+ box.scrollTop=box.scrollHeight;
+}
+
+function sendMessage(){
+ const input=document.getElementById("chatInput");
+ if(!input)return;
+
+ const text=input.value.trim();
+ if(!text)return;
+
+ me().chat.push({role:"user",text});
+
+ const answer=offlineAI(text);
+
+ me().chat.push({role:"bot",text:answer});
+
+ input.value="";
+ addXP(2);
+ saveDB();
+ renderChat();
+}
+
+function quickAsk(text){
+ const input=document.getElementById("chatInput");
+ if(input){
+  input.value=text;
+  sendMessage();
+ }
+}
+
+function clearChat(){
+ if(!confirm("گفتگو پاک شود؟"))return;
+ me().chat=[];
+ aiPendingQuiz=null;
+ aiLastTopic="";
+ aiLastAnswer="";
+ saveDB();
+ renderChat();
+}
